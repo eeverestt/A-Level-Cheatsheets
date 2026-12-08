@@ -1,0 +1,258 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{savetrees}
+
+\definecolor{pastelPinkBg}{HTML}{FFF0F5}
+\definecolor{pastelPinkFrame}{HTML}{F4C2C2}
+\definecolor{pastelPinkText}{HTML}{5C2B29}
+
+\definecolor{pastelMintBg}{HTML}{F0FFF4}
+\definecolor{pastelMintFrame}{HTML}{B2F5EA}
+\definecolor{pastelMintText}{HTML}{234E52}
+
+\definecolor{pastelLavenderBg}{HTML}{F8F5FF}
+\definecolor{pastelLavenderFrame}{HTML}{D6BCFA}
+\definecolor{pastelLavenderText}{HTML}{322659}
+
+\definecolor{pastelPeachBg}{HTML}{FFF5EB}
+\definecolor{pastelPeachFrame}{HTML}{FBD38D}
+\definecolor{pastelPeachText}{HTML}{652B19}
+
+\definecolor{pastelSkyBg}{HTML}{EBF8FF}
+\definecolor{pastelSkyFrame}{HTML}{90CDF4}
+\definecolor{pastelSkyText}{HTML}{1A365D}
+
+\tcbset{
+  fonttitle=\bfseries\sffamily,
+  boxrule=1.2pt,
+  arc=5pt,
+  pinkpastel/.style={
+    colback=pastelPinkBg,
+    colframe=pastelPinkFrame,
+    coltitle=pastelPinkText
+  },
+  mintpastel/.style={
+    colback=pastelMintBg,
+    colframe=pastelMintFrame,
+    coltitle=pastelMintText
+  },
+  lavenderpastel/.style={
+    colback=pastelLavenderBg,
+    colframe=pastelLavenderFrame,
+    coltitle=pastelLavenderText
+  },
+  peachpastel/.style={
+    colback=pastelPeachBg,
+    colframe=pastelPeachFrame,
+    coltitle=pastelPeachText
+  },
+  skypastel/.style={
+    colback=pastelSkyBg,
+    colframe=pastelSkyFrame,
+    coltitle=pastelSkyText
+  }
+}
+
+\newcounter{boxcolor}
+
+\tcbset{
+  autopastel/.code={%
+    \pgfmathtruncatemacro{\colorindex}{mod(\value{boxcolor},5)}%
+    \ifcase\colorindex
+      \tcbset{pinkpastel}\or
+      \tcbset{mintpastel}\or
+      \tcbset{lavenderpastel}\or
+      \tcbset{peachpastel}\or
+      \tcbset{skypastel}%
+    \fi
+  }
+}
+
+\newtcolorbox{pastelbox}[2][]{%
+  step=boxcolor,
+  autopastel,
+  title=#2,
+  #1
+}
+
+\title{Experiments}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{multicols}{3}
+
+  \begin{pastelbox}{Experiments}
+    An experiment is any way to gather information through measuring how the dependent variable (DV) is affected by the independent variable (IV)
+  \end{pastelbox}
+
+  \begin{pastelbox}{Cause and Effect}
+    Cause and Effect is when all extraneous variables have been controlled and so the only thing affecting the DV is the IV
+  \end{pastelbox}
+
+  \begin{pastelbox}{Independent Variable}
+    The Independent Variable is the variable which we change
+  \end{pastelbox}
+
+  \begin{pastelbox}{Dependent Variable}
+    The dependent variable is the variable which we record and measure
+  \end{pastelbox}
+
+  \begin{pastelbox}{Condition}
+    An experimental condition is a group which a participant (P) can be in. There can be as many conditions as there can be Ps in an experiment 
+  \end{pastelbox}
+
+  \begin{pastelbox}{Control Condition}
+    The experiental condition which has no change in the IV, to give a baseline dataset which can be coompared against 
+  \end{pastelbox}
+
+  \begin{pastelbox}{Control Group}
+    The control group is the seperate group of Ps who take part in the control condition
+  \end{pastelbox}
+
+  \begin{pastelbox}{Experimental Condition}
+    The expeirmental condition is the condition where the IV has been changed, to measure it's affect on the DV
+  \end{pastelbox}
+
+  \begin{pastelbox}{Experimental Group}
+    the expeirmental group is the seperate group of Ps who take part in the expeirmental condition
+  \end{pastelbox}
+
+  \begin{pastelbox}{Operationalise}
+    To convert a vauge DV (e.g. running performance) into something numerical which can be scientifically measured (e.g. time taken to run 400m)
+  \end{pastelbox}
+
+  \begin{pastelbox}{Extraneous Variables}
+    Something which might affect the DV which is not the IV, if it is not identified and standardised 
+  \end{pastelbox}
+
+  \begin{pastelbox}{Situational Extraneous Variables}
+    An extraneous variable which is due to the environment (e.g. the time of day)
+  \end{pastelbox}
+
+  \begin{pastelbox}{Participant Extraneous Variables}
+    An extraneous variable which is due to the background of the P (e.g. class, how much sleep they got)
+  \end{pastelbox}
+
+  \begin{pastelbox}{Identify and Standardise}
+    The process a researcher must take to remove extraneous variables, by making them the same in every condition
+  \end{pastelbox}
+
+  \begin{pastelbox}{Confounding Variables}
+    An extraneous variable becomeAs a confounding variable when it is not identified nor standardised, and so it does affect the DV
+  \end{pastelbox}
+
+  \begin{pastelbox}{Demand Characteristics}
+    When the P guesses the aim of the experiment, and so changes their behaviour to match what they beleive the researcher wants the results to be (they are showing the behaviour they beleive you are demanding)
+  \end{pastelbox}
+
+  \begin{pastelbox}{"Screw You" effect}
+    When the P guesses the aim of the experement, as so changes their behaviour to go against what they beleive the researcher wants the results to be (to "screw them over")
+  \end{pastelbox}
+
+  \begin{pastelbox}{Single Blind}
+    When the Ps do not know which condtion they are independent
+  \end{pastelbox}
+
+  \begin{pastelbox}{Investigator Effects}
+    When the researcher accidentally shows bias, leading to Ps being more likely to act in a specific way
+  \end{pastelbox}
+
+  \begin{pastelbox}{Double Blind}
+    When neither the research assistant (who will carry out the experiment), nor the Ps know what condition they are in
+  \end{pastelbox}
+
+  \begin{pastelbox}{Internal Validity}
+    If the experiment tested what it was set out to test
+  \end{pastelbox}
+
+  \begin{pastelbox}{External Validity}
+    The extent at which the experiment can be generalised outsisde of the environment of the experiment
+  \end{pastelbox}
+
+  \begin{pastelbox}{Population Validity}
+    If there was a varied, large sample used, there is populaiton validity, as it can be generalised to the wider populaiton
+  \end{pastelbox}
+
+  \begin{pastelbox}{Ecological Validity}
+    If the study is applicable to real life
+  \end{pastelbox}
+
+  \begin{pastelbox}{Temporal Validity}
+    If the study stays accurate after a long period of time / how old the experiment is 
+  \end{pastelbox}
+
+  \begin{pastelbox}{Mundane Realism}
+    If the task is similar to the everyday life, in a location which is similar to everyday life.
+  \end{pastelbox}
+
+  \begin{pastelbox}{Lab Experiment}
+    A lab experiment is any experiment which is in a highly controlled environment.
+    Strengths are that there are low amounts of extraneous variables, though a weakness is that there is less ecological validity and Ps are more likely to guess the purpose of the experiment
+  \end{pastelbox}
+
+  \begin{pastelbox}{Field Experiment}
+    A field experiment is conducted in a natural, real-world environment, though the researcher still deliberately manipulates the IV. \\
+    Strengths are higher ecological validity and fewer demand characteristics (if Ps are unaware), though weaknesses include less control over extraneous variables, difficulty replicating, and ethical issues like lack of informed consent.
+  \end{pastelbox}
+
+  \begin{pastelbox}{Natural Experiment}
+    A natural experiment takes advantage of a pre-existing IV that occurs naturally and would happen even without the researcher (e.g., a natural disaster or policy change). \\
+    Strengths are high external validity and allowing research where IV manipulation would be unethical or impractical, though weaknesses include rare opportunities, inability to randomly allocate Ps, and lack of control over confounding variables.
+  \end{pastelbox}
+
+  \begin{pastelbox}{Quasi-Experiment}
+    A quasi-experiment uses an IV based on an existing difference between people (e.g., age, gender, or a clinical diagnosis) that cannot be manipulated by the researcher. \\
+    Strengths are allowing comparisons between pre-existing groups under often controlled conditions, though weaknesses are that Ps cannot be randomly allocated, meaning causal relationships cannot be firmly established due to confounding variables.
+  \end{pastelbox}
+
+  \begin{pastelbox}{Experimental Designs}
+    How the Ps in an experiment are organised
+  \end{pastelbox}
+
+  \begin{pastelbox}{Independent Groups Design}
+    An independent groups design uses different participants in each condition of the IV, usually allocated randomly.
+    Strengths are no order effects and reduced demand characteristics (as Ps only see one condition), though weaknesses include participant variables affecting results and needing more participants overall.
+  \end{pastelbox}
+
+  \begin{pastelbox}{Repeated Measures Design}
+    A repeated measures design tests the same participants across all conditions of the IV.
+    Strengths are eliminating participant variables and requiring fewer participants, though weaknesses include order effects (such as fatigue or practice) and higher demand characteristics, which require counterbalancing to control.
+  \end{pastelbox}
+
+  \begin{pastelbox}{Matched Pairs Design}
+    A matched pairs design uses different participants in each condition, paired beforehand on key variables relevant to the study (e.g., IQ or age), or they take a relevant exam and are matched by score. 
+    Strengths are reducing participant variables while avoiding order effects, though weaknesses are that matching is time-consuming, expensive, and never achieves a completely exact match.
+  \end{pastelbox}
+
+  \begin{pastelbox}{Control Techniques}
+    How we remove the weaknesses of the experimental design we are using
+  \end{pastelbox}
+
+  \begin{pastelbox}{Random Allocation}
+    With a large enough sample size, if we randomly allocate people between groups they should be relatively equal, as it is statistically unlikely for everyone who is of higher ability to go to one group
+  \end{pastelbox}
+
+  \begin{pastelbox}{Participants taking a break}
+    When we use a repeated measures design, between the two conditions Ps can take a break, which will minimise order effects
+  \end{pastelbox}
+
+  \begin{pastelbox}{Randomisation}
+    When the researcher randomises which order Ps will do the conditions in during a repeated measures design, minimising order effects
+  \end{pastelbox}
+
+  \begin{pastelbox}{Counterbalancing}
+    When the researcher will have half of the Ps do the conditions in the order A then B, and half will do them in the order B then A
+  \end{pastelbox}
+
+  \begin{pastelbox}{Standardisation}
+    When something is made to be exactly the same across all conditions, to eliminate it as an extraneous variables
+  \end{pastelbox}
+\end{multicols}
+\end{document}
+

@@ -6,8 +6,8 @@ import tempfile
 import genanki
 
 BASE_DIR = "."
-ROOT_DECK_NAME = "LaTeX Notes"
-OUTPUT_FILENAME = "latex_deck.apkg"
+ROOT_DECK_NAME = "flashcards"
+OUTPUT_FILENAME = "outputted_flashcards.apkg"
 
 LATEX_PREAMBLE = r"""
 \documentclass[preview,border=2pt]{standalone}
@@ -32,47 +32,6 @@ def generate_stable_id(name: str) -> int:
 
 def sanitize_tag(name: str) -> str:
     return re.sub(r"\s+", "_", name.strip())
-
-
-def compile_latex_to_svg(latex_code: str, media_dir: str) -> str:
-    code_hash = hashlib.sha256(latex_code.encode("utf-8")).hexdigest()[:16]
-    svg_filename = f"latex_{code_hash}.svg"
-    svg_path = os.path.join(media_dir, svg_filename)
-
-    if os.path.exists(svg_path):
-        return svg_filename
-
-    full_tex = f"{LATEX_PREAMBLE}\n{latex_code}\n{LATEX_POSTAMBLE}"
-
-    with tempfile.TemporaryDirectory() as tmpdir:
-        tex_path = os.path.join(tmpdir, "snippet.tex")
-        pdf_path = os.path.join(tmpdir, "snippet.pdf")
-
-        with open(tex_path, "w", encoding="utf-8") as f:
-            f.write(full_tex)
-
-        subprocess.run(
-            [
-                "pdflatex",
-                "-interaction=nonstopmode",
-                "-halt-on-error",
-                "snippet.tex",
-            ],
-            cwd=tmpdir,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=True,
-        )
-
-        subprocess.run(
-            ["dvisvgm", "--pdf", "--no-fonts", pdf_path, "-o", svg_path],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=True,
-        )
-
-    return svg_filename
-
 
 def format_for_anki(text: str, media_dir: str, media_files: set) -> str:
     text = text.strip()
@@ -102,6 +61,44 @@ def format_for_anki(text: str, media_dir: str, media_files: set) -> str:
     text = text.replace("\n", "<br>\n")
     return text
 
+def compile_latex_to_svg(latex_code: str, media_dir: str) -> str:
+    code_hash = hashlib.sha256(latex_code.encode("utf-8")).hexdigest()[:16]
+    svg_filename = f"latex_{code_hash}.svg"
+    svg_path = os.path.join(media_dir, svg_filename)
+
+    if os.path.exists(svg_path):
+        return svg_filename
+
+    full_tex = f"{LATEX_PREAMBLE}\n{latex_code}\n{LATEX_POSTAMBLE}"
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tex_path = os.path.join(tmpdir, "snippet.tex")
+        dvi_path = os.path.join(tmpdir, "snippet.dvi")
+
+        with open(tex_path, "w", encoding="utf-8") as f:
+            f.write(full_tex)
+
+        subprocess.run(
+            [
+                "latex",
+                "-interaction=nonstopmode",
+                "-halt-on-error",
+                "snippet.tex",
+            ],
+            cwd=tmpdir,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+
+        subprocess.run(
+            ["dvisvgm", "--no-fonts", dvi_path, "-o", svg_path],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+
+    return svg_filename
 
 def parse_tex_file(filepath: str) -> list[tuple[str, str]]:
     with open(filepath, "r", encoding="utf-8") as f:

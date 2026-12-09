@@ -1,0 +1,40 @@
+Experiments,An experiment is any way to gather information through measuring how the dependent variable (DV) is affected by the independent variable (IV)
+Cause and Effect,Cause and Effect is when all extraneous variables have been controlled and so the only thing affecting the DV is the IV
+Independent Variable,The Independent Variable is the variable which we change
+Dependent Variable,The dependent variable is the variable which we record and measure
+Condition,An experimental condition is a group which a participant (P) can be in. There can be as many conditions as there can be Ps in an experiment
+Control Condition,"The experiental condition which has no change in the IV, to give a baseline dataset which can be coompared against"
+Control Group,The seperate group of Ps who take part in the control condition
+Experimental Condition,"The expeirmental condition is the condition where the IV has been changed, to measure it's affect on the DV"
+Experimental Group,The seperate group of Ps who take part in the expeirmental condition
+Operationalise,To convert a vauge DV (e.g. running performance) into something numerical which can be scientifically measured (e.g. time taken to run 400m)
+Extraneous Variables,"Something which might affect the DV which is not the IV, if it is not identified and standardised"
+Situational Extraneous Variables,An extraneous variable which is due to the environment (e.g. the time of day)
+Participant Extraneous Variables,"An extraneous variable which is due to the background of the P (e.g. class, how much sleep they got)"
+Identify and Standardise,"The process a researcher must take to remove extraneous variables, by making them the same in every condition"
+Confounding Variables,"An extraneous variable becomes a confounding variable when it is not identified nor standardised, and so it does affect the DV"
+Demand Characteristics,"When the P guesses the aim of the experiment, and so changes their behaviour to match what they beleive the researcher wants the results to be (they are showing the behaviour they beleive you are demanding)"
+"""Screw You"" effect","When the P guesses the aim of the experement, as so changes their behaviour to go against what they beleive the researcher wants the results to be (to ""screw them over"")"
+Single Blind,When the Ps do not know which condtion they are independent
+Investigator Effects,"When the researcher accidentally shows bias, leading to Ps being more likely to act in a specific way"
+Double Blind,"When neither the research assistant (who will carry out the experiment), nor the Ps know what condition they are in"
+Internal Validity,If the experiment tested what it was set out to test
+External Validity,The extent at which the experiment can be generalised outsisde of the environment of the experiment
+Population Validity,"If there was a varied, large sample used, there is populaiton validity, as it can be generalised to the wider populaiton"
+Ecological Validity,If the study is applicable to real life
+Temporal Validity,If the study stays accurate after a long period of time / how old the experiment is
+Mundane Realism,"If the task is similar to the everyday life, in a location which is similar to everyday life."
+Lab Experiment,"A lab experiment is any experiment which is in a highly controlled environment. Strengths are that there are low amounts of extraneous variables, though a weakness is that there is less ecological validity and Ps are more likely to guess the purpose of the experiment"
+Field Experiment,"A field experiment is conducted in a natural, real-world environment, though the researcher still deliberately manipulates the IV. <br> Strengths are higher ecological validity and fewer demand characteristics (if Ps are unaware), though weaknesses include less control over extraneous variables, difficulty replicating, and ethical issues like lack of informed consent."
+Natural Experiment,"A natural experiment takes advantage of a pre-existing IV that occurs naturally and would happen even without the researcher (e.g., a natural disaster or policy change). <br> Strengths are high external validity and allowing research where IV manipulation would be unethical or impractical, though weaknesses include rare opportunities, inability to randomly allocate Ps, and lack of control over confounding variables."
+Quasi-Experiment,"A quasi-experiment uses an IV based on an existing difference between people (e.g., age, gender, or a clinical diagnosis) that cannot be manipulated by the researcher. <br> Strengths are allowing comparisons between pre-existing groups under often controlled conditions, though weaknesses are that Ps cannot be randomly allocated, meaning causal relationships cannot be firmly established due to confounding variables."
+Experimental Designs,How the Ps in an experiment are organised
+Independent Groups Design,"An independent groups design uses different participants in each condition of the IV, usually allocated randomly. Strengths are no order effects and reduced demand characteristics (as Ps only see one condition), though weaknesses include participant variables affecting results and needing more participants overall."
+Repeated Measures Design,"A repeated measures design tests the same participants across all conditions of the IV. Strengths are eliminating participant variables and requiring fewer participants, though weaknesses include order effects (such as fatigue or practice) and higher demand characteristics, which require counterbalancing to control."
+Matched Pairs Design,"A matched pairs design uses different participants in each condition, paired beforehand on key variables relevant to the study (e.g., IQ or age), or they take a relevant exam and are matched by score. Strengths are reducing participant variables while avoiding order effects, though weaknesses are that matching is time-consuming, expensive, and never achieves a completely exact match."
+Control Techniques,How we remove the weaknesses of the experimental design we are using
+Random Allocation,"With a large enough sample size, if we randomly allocate people between groups they should be relatively equal, as it is statistically unlikely for everyone who is of higher ability to go to one group"
+Participants taking a break,"When we use a repeated measures design, between the two conditions Ps can take a break, which will minimise order effects"
+Randomisation,"When the researcher randomises which order Ps will do the conditions in during a repeated measures design, minimising order effects"
+Counterbalancing,"When the researcher will have half of the Ps do the conditions in the order A then B, and half will do them in the order B then A"
+Standardisation,"When something is made to be exactly the same across all conditions, to eliminate it as an extraneous variables"

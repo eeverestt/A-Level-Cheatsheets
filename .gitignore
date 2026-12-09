@@ -1,41 +1,65 @@
-# Virtual environments (covers standard naming conventions)
-venv/
+# Virtual Environments (ignores the venv folders, not your project's own bin/libs)
 .venv/
-env/
+venv/
 ENV/
-.env/
-.lib/
-.bin/
+env/
+env.bak/
+venv.bak/
+bin/
+lib/
+lib64/
 
-# Environment variables and secrets
-.env
-.env.local
-
-# Python bytecode and cache
+# Byte-compiled / optimized / DLL files
 __pycache__/
-*.py[cod]
+*.py[codz]
 *$py.class
+
+# C extensions
 *.so
 
-# Distribution, packaging, and build artifacts
+# Distribution / packaging
+.Python
 build/
+develop-eggs/
 dist/
 downloads/
 eggs/
 .eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
 *.egg-info/
+.installed.cfg
 *.egg
+MANIFEST
 
-# Testing, linting, and type-checking caches
-.pytest_cache/
-.coverage
+# Unit test / coverage reports
 htmlcov/
 .tox/
-.mypy_cache/
-.ruff_cache/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
 
-# OS and IDE files
-.DS_Store
-Thumbs.db
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+
+# IDEs & Editors
 .vscode/
 .idea/
+*.swp
+*.swo
+.DS_Store
+

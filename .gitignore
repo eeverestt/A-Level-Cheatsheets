@@ -4,6 +4,8 @@ venv/
 env/
 ENV/
 .env/
+.lib/
+.bin/
 
 # Environment variables and secrets
 .env
@@ -37,4 +39,3 @@ htmlcov/
 Thumbs.db
 .vscode/
 .idea/
-
